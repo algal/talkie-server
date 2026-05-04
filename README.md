@@ -8,6 +8,11 @@ English text, released in April 2026 by Radford, Levine, and Duvenaud.
 Provides `/v1/chat/completions` (with SSE streaming), `/v1/models`, and
 `/health`, so any OpenAI-compatible client can talk to it unchanged.
 
+Built for [Sparky](https://myrobotsparky.com), a household robot, to
+let it talk in the voice of 1930. See it in action:
+
+[![Talkie running on Sparky](https://img.youtube.com/vi/Ke0Jn1pK3Yw/hqdefault.jpg)](https://youtu.be/Ke0Jn1pK3Yw)
+
 ## Why this exists
 
 Talkie ships as a custom transformer architecture (`TalkieForCausalLM`,
