@@ -1,0 +1,32 @@
+# Sample systemd user unit for talkie-server.
+#
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp talkie-server.service.example ~/.config/systemd/user/talkie-server.service
+#   # edit the WorkingDirectory and ExecStart paths to match your install
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now talkie-server.service
+#
+# Tail logs:
+#   journalctl --user -u talkie-server -f
+#
+# Note: `systemctl --user` units only run when the user has an active login
+# session, unless `loginctl enable-linger <user>` has been set.
+
+[Unit]
+Description=talkie-1930 OpenAI-compatible HTTP shim
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/talkie-server
+ExecStart=%h/talkie-server/.venv/bin/python %h/talkie-server/server.py
+Restart=on-failure
+RestartSec=10
+# Tweak as needed:
+# Environment=TALKIE_PORT=8001
+# Environment=TALKIE_DEVICE=cuda
+
+[Install]
+WantedBy=default.target
